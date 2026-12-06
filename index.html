@@ -193,6 +193,14 @@
             background: #1A2421;
             border-radius: 9999px;
         }
+
+        /* Only make header sticky on screens that are BOTH wide AND tall (tablets/laptops, never landscape phones) */
+        @media (min-width: 768px) and (min-height: 620px) {
+            .smart-sticky-header {
+                position: sticky;
+                top: 0;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#FDE047] selection:text-[#1A2421]">
@@ -200,7 +208,7 @@
     <!-- =========================================================
          STICKY GAMIFIED COMMAND HEADER (DEEP FOREST GREEN + TOPOGRAPHIC CONTOURS)
     ========================================================== -->
-    <header class="md:sticky md:top-0 z-30 bg-[#183A2C] text-[#FBFAF6] border-b-[3px] border-[#11241B] shadow-md overflow-hidden">
+    <header class="smart-sticky-header z-30 bg-[#183A2C] text-[#FBFAF6] border-b-[3px] border-[#11241B] shadow-md overflow-hidden">
         <!-- Subtle Sage-Green Topographic Contour Lines & Ellipses SVG -->
         <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-25" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
             <path d="M-80,30 C220,95 510,-20 820,58 C1080,125 1280,15 1520,68" fill="none" stroke="#6AA58D" stroke-width="1.4"/>
